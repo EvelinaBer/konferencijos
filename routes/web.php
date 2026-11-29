@@ -15,5 +15,16 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Single conference view
-Route::get('/conferences/{conference}', [ConferenceController::class, 'show'])->name('conferences.show');
+// Conference management - only for logged in users
+Route::middleware('auth')->group(function () {
+    Route::resource('conferences', ConferenceController::class)->only([
+        'create',
+        'store',
+        'edit',
+        'update',
+        'destroy',
+    ]);
+});
+
+// Single conference view - available for everyone
+Route::resource('conferences', ConferenceController::class)->only(['show']);
