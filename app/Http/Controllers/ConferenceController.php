@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class ConferenceController extends Controller
 {
-     /**
+    /**
      * Display a list of all conferences.
      */
     public function index()
@@ -18,7 +18,7 @@ class ConferenceController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating a new conference.
      */
     public function create()
     {
@@ -26,7 +26,7 @@ class ConferenceController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created conference.
      */
     public function store(Request $request)
     {
@@ -42,7 +42,7 @@ class ConferenceController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing a conference.
      */
     public function edit(Conference $conference)
     {
@@ -50,7 +50,7 @@ class ConferenceController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update the conference.
      */
     public function update(Request $request, Conference $conference)
     {
@@ -58,7 +58,7 @@ class ConferenceController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the conference.
      */
     public function destroy(Conference $conference)
     {
